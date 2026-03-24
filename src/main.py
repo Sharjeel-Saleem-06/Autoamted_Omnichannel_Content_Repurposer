@@ -106,6 +106,7 @@ def cmd_repurpose(args):
         return
 
     print(f"  Video ID    : {data['video_id']}")
+    print(f"  Language    : {data.get('language', 'en')}")
     print(f"  Duration    : {data['duration_seconds']:.0f}s")
     print(f"  Word count  : {data['word_count']}")
     print(f"\n  Starting content generation pipeline...\n")

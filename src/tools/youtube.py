@@ -26,23 +26,35 @@ def extract_video_id(url_or_id: str) -> str:
 def get_transcript(url_or_id: str, language: str = "en") -> dict:
     """Fetch transcript for a YouTube video.
 
+    Strategy: try requested language first, then English, then any available language.
+
     Returns:
         {
             "video_id": str,
-            "transcript": str,       # Full text joined
-            "segments": list[dict],   # Raw segments with start/duration/text
+            "transcript": str,
+            "segments": list[dict],
             "duration_seconds": float,
-            "word_count": int
+            "word_count": int,
+            "language": str
         }
     """
     video_id = extract_video_id(url_or_id)
     api = YouTubeTranscriptApi()
+    detected_lang = language
 
     try:
         result = api.fetch(video_id, languages=[language, "en"])
     except Exception:
         try:
-            result = api.fetch(video_id)
+            transcript_list = api.list(video_id)
+            available = list(transcript_list)
+            if not available:
+                raise RuntimeError(f"No transcripts available for {video_id}")
+            best = available[0]
+            detected_lang = best.language_code
+            result = api.fetch(video_id, languages=[detected_lang])
+        except RuntimeError:
+            raise
         except Exception as e:
             raise RuntimeError(f"Could not fetch transcript for {video_id}: {e}")
 
@@ -60,6 +72,7 @@ def get_transcript(url_or_id: str, language: str = "en") -> dict:
         "segments": segments,
         "duration_seconds": round(duration, 1),
         "word_count": len(full_text.split()),
+        "language": detected_lang,
     }
 
 
