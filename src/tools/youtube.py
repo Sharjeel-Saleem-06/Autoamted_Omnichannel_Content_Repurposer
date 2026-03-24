@@ -13,7 +13,7 @@ from youtube_transcript_api import YouTubeTranscriptApi
 def extract_video_id(url_or_id: str) -> str:
     """Extract YouTube video ID from various URL formats or a plain ID."""
     patterns = [
-        r"(?:v=|/v/|youtu\.be/)([a-zA-Z0-9_-]{11})",
+        r"(?:v=|/v/|youtu\.be/|/shorts/|/embed/|/live/)([a-zA-Z0-9_-]{11})",
         r"^([a-zA-Z0-9_-]{11})$",
     ]
     for pattern in patterns:
