@@ -1,0 +1,19 @@
+The human brain recognizes a pixelated "3" instantly. Your computer? That's a fundamentally different challenge.
+
+This gap between biological and artificial intelligence is where neural networks enter. And what fascinates me most is how little we actually understand what happens inside them—even as they solve problems we thought only humans could.
+
+I just finished rewatching a breakdown of how neural networks actually work (not the buzzword version, the math). Here's what stuck with me:
+
+A neural network is just a function. 784 inputs (pixels), 10 outputs (digits 0-9), and roughly 13,000 parameters (weights and biases) in between. That's it.
+
+But here's the kicker—those 13,000 knobs determine everything. The hidden layers theoretically learn to detect edges, then patterns, then digits. In practice? We're often surprised by what they actually learn.
+
+The deeper insight: most modern networks don't even use the sigmoid function anymore. ReLU works better. We stumbled into it. We didn't derive it from first principles.
+
+That's the humbling part of AI leadership. We build systems that work before we fully understand why they work.
+
+The next frontier isn't just better architectures—it's interpretability. What are these networks actually learning?
+
+What's one AI system you use daily where you'd genuinely want to know what's happening under the hood?
+
+#MachineLearning #NeuralNetworks #AI #DeepLearning #Technology

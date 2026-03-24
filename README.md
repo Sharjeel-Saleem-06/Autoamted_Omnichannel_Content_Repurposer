@@ -98,11 +98,6 @@ Omnichannel_Content_Repurposer/
 ├── tests/
 │   └── sample_transcripts/     # Sample data for demos
 ├── output/                     # Generated content (gitignored)
-├── docs/
-│   ├── GLOSSARY.md
-│   ├── HOW_IT_WORKS.md
-│   ├── USAGE_AND_FEATURES.md
-│   └── INTERVIEW_GUIDE.md
 ├── requirements.txt
 ├── .env.example
 └── README.md
@@ -156,11 +151,3 @@ Omnichannel_Content_Repurposer/
 | External API integration | youtube-transcript-api for real video transcripts |
 | Structured outputs | Enforced JSON for tweets + editor package |
 
----
-
-## Documentation
-
-- **[GLOSSARY](docs/GLOSSARY.md)** — Definitions of all technical terms
-- **[HOW_IT_WORKS](docs/HOW_IT_WORKS.md)** — Step-by-step workflow mechanism
-- **[USAGE & FEATURES](docs/USAGE_AND_FEATURES.md)** — How to run + feature list
-- **[INTERVIEW GUIDE](docs/INTERVIEW_GUIDE.md)** — Demo script + Q&A for interview
